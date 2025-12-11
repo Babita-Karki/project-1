@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty List</title>
+</head>
+<body>
+<h2>Faculty Members</h2>
+
+<a href="{% url 'add_faculty' %}">Add New Faculty</a>
+<br><br>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Subject</th>
+        <th>Contact</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for faculty in faculties %}
+    <tr>
+        <td>{{ faculty.employee_id }}</td>
+        <td>{{ faculty.name }}</td>
+        <td>{{ faculty.email }}</td>
+        <td>{{ faculty.department }}</td>
+        <td>{{ faculty.subject }}</td>
+        <td>{{ faculty.contact }}</td>
+        <td>
+            <a href="{% url 'edit_faculty' faculty.id %}">Edit</a> |
+            <a href="{% url 'delete_faculty' faculty.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
